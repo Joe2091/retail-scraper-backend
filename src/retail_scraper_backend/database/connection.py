@@ -6,7 +6,7 @@ from retail_scraper_backend.core.config import settings
 
 # Creates the connection to PostgreSQL
 engine = create_engine(
-    settings.database_url,
+    settings.sqlalchemy_url,
     echo=True,
 )
 

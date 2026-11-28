@@ -19,7 +19,7 @@ from retail_scraper_backend.core.config import settings
 
 config.set_main_option(
     "sqlalchemy.url",
-    settings.database_url.replace("%", "%%"),
+    settings.migration_url.render_as_string(hide_password=False).replace("%", "%%"),
 )
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
