@@ -2,6 +2,7 @@ from fastapi import FastAPI, Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from retail_scraper_backend.api.routes import products, retailer_products
 from retail_scraper_backend.database.session import get_db
 
 app = FastAPI(
@@ -9,6 +10,9 @@ app = FastAPI(
     description="Track product prices and stock across retailers",
     version="1.0.0",
 )
+
+app.include_router(products.router)
+app.include_router(retailer_products.router)
 
 
 @app.get("/")

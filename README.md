@@ -27,3 +27,15 @@ status and last-checked time; stores require all address and coordinate fields.
 Store stock entries must refer to a store belonging to the listing's retailer;
 this must be checked when saving stock data. The current schema does not enforce
 that cross-table rule. User accounts and price alerts are not implemented yet.
+
+The read-only API provides:
+
+- `GET /products?q=console` for a case-insensitive product-name search, or
+  `GET /products/{id}` for one canonical product.
+- `GET /retailer-products?product_id=1` to compare listings for a product.
+  Optionally filter by `retailer_id`, or use `GET /retailer-products/{id}`.
+  Listings include retailer details; prices are JSON strings to preserve decimals.
+
+Both list endpoints accept `offset` (default 0) and `limit` (default 50, maximum
+100). Results are ordered by ID. They query the database and do not scrape
+retailers. Write endpoints are deferred until access control is decided.
