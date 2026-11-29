@@ -27,7 +27,14 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 from retail_scraper_backend.database.connection import Base
-from retail_scraper_backend.models import Retailer
+from retail_scraper_backend.models import (
+    PriceHistory,
+    Product,
+    Retailer,
+    RetailerProduct,
+    StockHistory,
+    Store,
+)
 
 target_metadata = Base.metadata
 

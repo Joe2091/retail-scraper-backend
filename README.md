@@ -13,3 +13,17 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python
 Start the API with `uv run fastapi dev src/retail_scraper_backend/main.py` and
 check `/health/database` for a live database connection. Apply schema migrations
 separately with `uv run alembic upgrade head` after reviewing the target branch.
+
+Products are retailer-independent; each retailer listing links a product to a
+retailer and is identified by its SKU within that retailer. Prices use decimal
+values rather than floating-point numbers. Price and stock history belong to a
+listing; a stock entry without a store represents online availability, and a
+missing quantity means the retailer did not provide one. Price history uses the
+listing's currency, so changing a listing's currency would make earlier prices
+ambiguous. Availability statuses are strings until a shared vocabulary is defined.
+Prices have two decimal places. A listing requires its SKU, URL, price, currency,
+status and last-checked time; stores require all address and coordinate fields.
+
+Store stock entries must refer to a store belonging to the listing's retailer;
+this must be checked when saving stock data. The current schema does not enforce
+that cross-table rule. User accounts and price alerts are not implemented yet.
